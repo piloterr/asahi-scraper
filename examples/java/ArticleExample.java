@@ -14,7 +14,7 @@ public class ArticleExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.asahi.com/articles/ASVD64FKXVD6UTFL00PM.html");
+        String query = "query=" + enc("https://www.asahi.com/articles/ASVDX3TYSVDXUHBI00ZM.html");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/asahi/article?" + query))

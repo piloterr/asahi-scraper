@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://www.asahi.com/articles/ASVD64FKXVD6UTFL00PM.html',
+    'query' => 'https://www.asahi.com/articles/ASVDX3TYSVDXUHBI00ZM.html',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/asahi/article?' . $params);

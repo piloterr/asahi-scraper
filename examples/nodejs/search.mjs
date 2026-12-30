@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node search.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.asahi.com",
+  "query": "\u4e2d\u56fd",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/asahi/search?${params}`, {

@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="The Asahi Shimbun Scraper API by Piloterr – scrape The Asahi Shimbun data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=asahi-scraper"><img src="images/banner.png" alt="The Asahi Shimbun Scraper API by Piloterr – scrape The Asahi Shimbun data as JSON" width="100%"></a>
 </p>
 
 # The Asahi Shimbun Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=asahi-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr The Asahi Shimbun Scraper API** lets you extract public data from The Asahi Shimbun as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **The Asahi Shimbun Article API** — Read one The Asahi Shimbun story: headline, byline, timestamps, and paragraphs.
-- **The Asahi Shimbun Search API** — List The Asahi Shimbun stories from the front page, a section URL, or a keyword.
+- **The Asahi Shimbun Article API** — Get the headline, summary, dates, section and text of an Asahi Shimbun story from its URL, to follow news from Japan in Japanese.
+- **The Asahi Shimbun Search API** — List the headlines and story URLs of the Asahi Shimbun front page, or filter them by a keyword, to follow news from Japan.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [The Asahi Shimbun Article API](#the-asahi-shimbun-article-api) | `/v2/asahi/article` | 100 | Read one The Asahi Shimbun story |
-| [The Asahi Shimbun Search API](#the-asahi-shimbun-search-api) | `/v2/asahi/search` | 100 | List The Asahi Shimbun stories from the front page, a section URL, or a keyword. |
+| [The Asahi Shimbun Article API](#the-asahi-shimbun-article-api) | `/v2/asahi/article` | 100 | Get the headline, summary, dates, section and text of an Asahi Shimbun story from its URL, to follow news from Japan in Japanese. |
+| [The Asahi Shimbun Search API](#the-asahi-shimbun-search-api) | `/v2/asahi/search` | 100 | List the headlines and story URLs of the Asahi Shimbun front page, or filter them by a keyword, to follow news from Japan. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=asahi-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## The Asahi Shimbun Article API
 
-Read one The Asahi Shimbun story: headline, byline, timestamps, and paragraphs.
+Get the headline, summary, dates, section and text of an Asahi Shimbun story from its URL, to follow news from Japan in Japanese.
 
 `GET | POST https://api.piloterr.com/v2/asahi/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one The Asahi Shimbun story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | The Asahi Shimbun article URL from search. |
+| `query` | string | ✅ | URL of a story on asahi.com, or its path starting with a slash, such as a url value returned by Asahi Shimbun Search. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/asahi/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.asahi.com/articles/ASVD64FKXVD6UTFL00PM.html",
+        "query": "https://www.asahi.com/articles/ASVDX3TYSVDXUHBI00ZM.html",
     },
     timeout=120,
 )
@@ -88,12 +88,13 @@ type TheAsahiShimbunArticle = {
   section?: string;
   image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.asahi.com/articles/ASVD64FKXVD6UTFL00PM.html",
+  "query": "https://www.asahi.com/articles/ASVDX3TYSVDXUHBI00ZM.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/asahi/article?${params}`, {
@@ -114,7 +115,7 @@ POST https://api.piloterr.com/v2/asahi/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.asahi.com/articles/ASVD64FKXVD6UTFL00PM.html"}
+{"query": "https://www.asahi.com/articles/ASVDX3TYSVDXUHBI00ZM.html"}
 ```
 </details>
 
@@ -124,19 +125,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.asahi.com/articles/ASVD64FKXVD6UTFL00PM.html",
-  "title": "硤合憲三さん、ノーベル博物館に三つの寄贈品 恒例の椅子にサイン",
+  "url": "https://www.asahi.com/articles/ASVDX3TYSVDXUHBI00ZM.html",
+  "title": "米国のキューバ攻撃は「ジャングルのおきて」 各国から非難が相次ぐ",
   "authors": [
     "example"
   ],
-  "section": "Tech_Science",
-  "image_url": "https://imgopt.asahi.com/ogp/AS20261206003647_comm.jpg",
+  "section": "International",
+  "image_url": "https://imgopt.asahi.com/ogp/AS20261228004877_comm.jpg",
   "paragraphs": [
-    "今年のノーベル化学賞を受賞する東京理科大の硤合（そあい）憲三（けんそう）栄誉教授（76）が6日、ストックホルムのノーベル博物館を訪れ、椅子にサインをし、寄贈品を納めた。",
-    "いずれも受賞決定者による恒例の行事だ。硤合さんは、館内のカフェにある椅子の裏側にローマ字で名前を書いた。また、実験に使った水晶の粉末や、硤合反応に関わる触媒の分子模型、硤合さんらの著書を寄贈した。"
+    "米国がキューバに対する攻撃に踏み切ったことについて、国際社会からは非難の声が相次いだ。",
+    "ロシアのウシャコフ大統領補佐官は28日、「いわれのない攻撃であり、侵略だ。最も強い姿勢で非難する」と報道陣に述べた。インタファクス通信が伝えた。ロシアにとってキューバは伝統的な友好国だ。ウシャコフ氏は国営テレビに対し、米ロ関係に影響を与える可能性もあると述べた。この日の時点…"
   ],
-  "description": "今年のノーベル化学賞を受賞する東京理科大の硤合（そあい）憲三（けんそう）栄誉教授（76）が6日、ストックホルムのノーベル博物館を訪れ、椅子にサインをし、寄贈品を納めた。 いずれも受賞決定者による恒例…",
-  "published_at": "2026-12-06T23:40:44+09:00"
+  "updated_at": "2026-12-28T21:44:37+09:00",
+  "description": "米国がキューバに対する攻撃に踏み切ったことについて、国際社会からは非難の声が相次いだ。 ロシアのウシャコフ大統領補佐官は28日、「いわれのない攻撃であり、侵略だ。最も強い姿勢で非難する」と報道陣に述…",
+  "published_at": "2026-12-28T21:44:37+09:00"
 }
 ```
 
@@ -144,18 +146,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `section` | string |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the story. |
+| `title` | string | Headline of the story, in Japanese. |
+| `authors` | string[] | Authors named by the page, often the newspaper itself. |
+| `section` | string | Section label of the story, such as International or Tech_Science. |
+| `image_url` | string | URL of the main image. |
+| `paragraphs` | string[] | Text of the page in reading order, one string per paragraph. |
+| `updated_at` | string | Last update date and time, ISO 8601 with the Japan offset. |
+| `description` | string | Short summary published with the story. |
+| `published_at` | string | Publication date and time, ISO 8601 with the Japan offset. |
 
 ## The Asahi Shimbun Search API
 
-List The Asahi Shimbun stories from the front page, a section URL, or a keyword.
+List the headlines and story URLs of the Asahi Shimbun front page, or filter them by a keyword, to follow news from Japan.
 
 `GET | POST https://api.piloterr.com/v2/asahi/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -163,8 +166,8 @@ List The Asahi Shimbun stories from the front page, a section URL, or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a The Asahi Shimbun URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Keyword matched against the front page headlines, or URL of a page on asahi.com. Empty lists the front page. |
+| `page` | number | — | Slice of 20 stories of the fetched page, from 1. |
 
 ### Python example
 
@@ -177,7 +180,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/asahi/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.asahi.com",
+        "query": "\u4e2d\u56fd",
     },
     timeout=120,
 )
@@ -194,7 +197,6 @@ type TheAsahiShimbunSearch = {
   results?: {
     url?: string;
     title?: string;
-    image_url?: string;
   }[];
   pagination?: {
     next?: unknown;
@@ -206,7 +208,7 @@ type TheAsahiShimbunSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.asahi.com",
+  "query": "\u4e2d\u56fd",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/asahi/search?${params}`, {
@@ -227,7 +229,7 @@ POST https://api.piloterr.com/v2/asahi/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.asahi.com"}
+{"query": "中国"}
 ```
 </details>
 
@@ -239,14 +241,17 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.asahi.com/articles/ASVD64FKXVD6UTFL00PM.html",
-      "title": "硤合憲三さん、ノーベル博物館に三つの寄贈品 恒例の椅子にサイン",
-      "image_url": "https://imgopt.asahi.com/ogp/AS20261206003647_comm.jpg"
+      "url": "https://www.asahi.com/articles/ASVDX3PQ7VDXUSPT01DM.html",
+      "title": "【社説】米のキューバ攻撃 「将来の脅威」で戦争を始めるのか"
+    },
+    {
+      "url": "https://www.asahi.com/articles/ASVDX32K6VDXUSPT009M.html",
+      "title": "【社説】国会閉会後の関文科相辞任 首相の「任命責任」は口だけか"
     }
   ],
   "pagination": {
     "next": null,
-    "page": 1,
+    "page": 2,
     "per_page": 20,
     "total_pages": 2,
     "total_results": 40
@@ -258,11 +263,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Stories found, each with its title and url, and image_url when the page gives one. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (stories returned), total_results and total_pages counted on the fetched page, and next (null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -296,7 +300,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — The Asahi Shimbun plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — The Asahi Shimbun plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=asahi-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -312,11 +316,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/asahi/article` **100**, `/v2/asahi/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/asahi/article` **100**, `/v2/asahi/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=asahi-scraper) for plans.
 
 ### What data does the The Asahi Shimbun API return?
 
-Each endpoint returns structured JSON: **The Asahi Shimbun Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **The Asahi Shimbun Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
+Each endpoint returns structured JSON: **The Asahi Shimbun Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **The Asahi Shimbun Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate The Asahi Shimbun results?
 
@@ -355,20 +359,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=asahi-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=asahi-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=asahi-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=asahi-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>The Asahi Shimbun is a trademark of its respective owner. This repository is not affiliated with or endorsed by The Asahi Shimbun. Examples are released under the MIT license.</sub>

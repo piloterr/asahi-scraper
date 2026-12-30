@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.asahi.com/articles/ASVD64FKXVD6UTFL00PM.html")
+	params.Set("query", "https://www.asahi.com/articles/ASVDX3TYSVDXUHBI00ZM.html")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/asahi/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
